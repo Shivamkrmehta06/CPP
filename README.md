@@ -626,4 +626,5 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0078-subsets](https://github.com/Shivamkrmehta06/CPP/tree/master/0078-subsets) |
+| [2190=most frequent number following a key in array] |
 <!---LeetCode Topics End-->
