@@ -1,0 +1,16 @@
+class Solution {
+public:
+    vector<int> findMissingElements(vector<int>& nums) {
+        int mn=*min_element(nums.begin(),nums.end());
+        int mx=*max_element(nums.begin(),nums.end());
+        vector<int> ans;
+        for(int i=mn;i<=mx;i++){
+            if(find(nums.begin(),nums.end(),i)!=nums.end()){
+                continue;
+            }else{
+                ans.push_back(i);
+            }
+        }
+        return ans;
+    }
+};
