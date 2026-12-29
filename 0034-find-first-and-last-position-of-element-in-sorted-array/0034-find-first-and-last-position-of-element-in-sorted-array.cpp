@@ -1,44 +1,35 @@
 class Solution {
 private:
-    int firstOccurenece(vector<int> &arr,int target){
-        int low=0;
-        int high=arr.size()-1;
+    int firstOccurence(vector<int> &nums,int target){
+        int left=0,right=nums.size()-1;
         int ans=-1;
-        int mid = low+(high-low)/2;
-        while(low<=high){
-            if(arr[mid]==target){
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target){
                 ans=mid;
-                high = mid-1;
-            }else if(arr[mid]<target){
-                low=mid+1;
-            }else{
-                high=mid-1;
+                right=mid-1;
             }
-            mid=low+(high-low)/2;
+            else if(nums[mid]>=target) right=mid-1;
+            else left=mid+1;
         }
         return ans;
     }
-
-    int lastOccurenece(vector<int> &arr,int target){
-        int low=0;
-        int high=arr.size()-1;
+    int lastOccurence(vector<int> &nums,int target){
+        int left=0,right=nums.size()-1;
         int ans=-1;
-        int mid = low+(high-low)/2;
-        while(low<=high){
-            if(arr[mid]==target){
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target){
                 ans=mid;
-                low = mid+1;
-            }else if(arr[mid]<target){
-                low=mid+1;
-            }else{
-                high=mid-1;
+                left=mid+1;
             }
-            mid=low+(high-low)/2;
+            else if(nums[mid]>=target) right=mid-1;
+            else left=mid+1;
         }
         return ans;
     }
 public:
     vector<int> searchRange(vector<int>& nums, int target) {
-        return {firstOccurenece(nums,target),lastOccurenece(nums,target)};
+        return {firstOccurence(nums,target),lastOccurence(nums,target)};
     }
 };
