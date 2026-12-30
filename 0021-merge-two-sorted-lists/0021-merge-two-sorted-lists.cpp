@@ -9,13 +9,6 @@
  * };
  */
 class Solution {
-private:
-    void display(ListNode* head){
-        while(head!=NULL){
-            cout<<head->val<<" ";
-            head=head->next;
-        }cout<<endl;
-    }
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
         ListNode* dummy=new ListNode(0);
