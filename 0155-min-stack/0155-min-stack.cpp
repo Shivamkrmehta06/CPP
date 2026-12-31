@@ -1,29 +1,30 @@
 class MinStack {
 public:
     MinStack() {
-       
+        
     }
     stack<pair<int,int>> st;
     void push(int value) {
         if(st.empty()){
             st.push({value,value});
+            return;
         }else{
             st.push({value,min(value,st.top().second)});
         }
     }
     
     void pop() {
-        if(!st.empty()) st.pop();
+        st.pop();
     }
     
     int top() {
-        if(st.empty()) return -1;
-        else return st.top().first;
+        int x=st.top().first;
+        return x;
     }
     
     int getMin() {
-        if(st.empty()) return -1;
-        else return st.top().second;
+        int y=st.top().second;
+        return y;
     }
 };
 
